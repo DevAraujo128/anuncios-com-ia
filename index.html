@@ -1,105 +1,269 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aprenda a criar anúncios e conteúdos com inteligência artificial, mesmo começando do zero.">
-  <meta name="theme-color" content="#081326">
-  <title>Anúncios com IA | Do Zero à Criação</title>
-  <style>
-    :root{--bg:#081326;--panel:#101f38;--text:#f5f8ff;--muted:#b6c3d8;--blue:#48a8ff;--cyan:#58e1e7;--line:#263956}
-    *{box-sizing:border-box} html{scroll-behavior:smooth}
-    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-    header{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.08)}
-    .nav{display:flex;justify-content:space-between;align-items:center;gap:20px}
-    .brand{font-weight:800;letter-spacing:.3px}.brand span{color:var(--cyan)}
-    .nav a:last-child{font-size:14px;color:var(--muted)}
-    .hero{padding:76px 0 66px;background:radial-gradient(ellipse at 78% 25%,rgba(46,139,255,.2),transparent 42%),linear-gradient(180deg,#0b1930,#081326)}
-    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
-    .eyebrow{display:inline-block;border:1px solid rgba(88,225,231,.35);color:var(--cyan);padding:7px 12px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
-    h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-2px;margin:20px 0}
-    h1 em{font-style:normal;color:var(--cyan)}.lead{font-size:19px;color:var(--muted);max-width:610px}
-    .actions{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 15px}
-    .btn{display:inline-flex;justify-content:center;align-items:center;padding:15px 23px;border-radius:12px;font-weight:850;transition:.2s}
-    .btn-primary{background:linear-gradient(100deg,var(--blue),var(--cyan));color:#061326;box-shadow:0 12px 30px rgba(72,168,255,.2)}
-    .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.06)}
-    .btn-ghost{border:1px solid var(--line);color:var(--text)}
-    .small{font-size:13px;color:#91a3bd}
-    .book-wrap{display:flex;justify-content:center;perspective:1000px}
-    .book{width:min(310px,80vw);min-height:420px;padding:30px 26px;border-radius:9px 18px 18px 9px;background:linear-gradient(145deg,#102d55,#071326 72%);border:1px solid #37618c;box-shadow:22px 24px 55px rgba(0,0,0,.45),inset 7px 0 0 rgba(255,255,255,.07);transform:rotateY(-9deg);position:relative;overflow:hidden}
-    .book:before{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(88,225,231,.35);border-radius:50%;right:-95px;top:75px;box-shadow:0 0 0 22px rgba(88,225,231,.04),0 0 0 48px rgba(88,225,231,.03)}
-    .book-kicker{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:800}
-    .book h2{font-size:36px;line-height:1.05;margin:48px 0 14px;position:relative}
-    .book p{color:#c4d2e6;font-size:14px;position:relative}
-    .book-foot{position:absolute;bottom:27px;left:26px;font-size:11px;letter-spacing:1.5px;color:#9db6d3}
-    section{padding:70px 0}.section-title{text-align:center;font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 14px}
-    .section-sub{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 38px}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:24px}
-    .ico{font-size:25px}.card h3{margin:12px 0 7px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:15px}
-    .included{background:#0b1930}
-    .included-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
-    .checklist{display:grid;gap:13px}.check{display:flex;gap:12px;color:#d9e4f3}.check b{color:var(--cyan)}
-    .note{border:1px solid var(--line);border-radius:18px;padding:28px;background:linear-gradient(140deg,#132746,#0c1a30)}
-    .note h3{font-size:23px;margin:0 0 10px}.note p{color:var(--muted)}
-    .price-box{max-width:620px;margin:auto;text-align:center;padding:38px;border-radius:22px;border:1px solid #2c5275;background:linear-gradient(145deg,#122847,#0d1b31);box-shadow:0 20px 60px rgba(0,0,0,.2)}
-    .price-label{color:var(--cyan);font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
-    .price{font-size:52px;font-weight:900;letter-spacing:-2px;margin:7px 0}.price small{font-size:16px;letter-spacing:0;color:var(--muted)}
-    .price-box p{color:var(--muted)}
-    .faq{max-width:800px;margin:auto}.faq details{padding:18px 0;border-bottom:1px solid var(--line)}.faq summary{font-weight:750;cursor:pointer}.faq p{color:var(--muted);margin-bottom:0}
-    footer{border-top:1px solid var(--line);padding:26px 0;color:#91a3bd;font-size:13px;text-align:center}
-    @media(max-width:760px){.hero{padding:52px 0}.hero-grid,.included-grid{grid-template-columns:1fr}.book-wrap{margin-top:18px}.cards{grid-template-columns:1fr}.nav a:last-child{display:none}section{padding:54px 0}.book{min-height:370px}}
-  </style>
-</head>
-<body>
-<header><div class="wrap nav"><div class="brand">ANÚNCIOS <span>COM IA</span></div><a href="#conteudo">Conheça o e-book</a></div></header>
-<main>
-  <section class="hero"><div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">Guia prático para iniciantes</span>
-      <h1>Crie anúncios melhores com a ajuda da <em>inteligência artificial.</em></h1>
-      <p class="lead">Um guia direto para aprender a planejar ideias, escrever textos, criar peças visuais e organizar conteúdos promocionais — mesmo que você esteja começando agora.</p>
-      <div class="actions">
-        <a class="btn btn-primary buy-link" href="https://pay.kiwify.com.br/0B4MZDa">QUERO CONHECER O E-BOOK</a>
-        <a class="btn btn-ghost" href="#conteudo">Ver o que vou aprender</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anúncios com IA — Edição Atualizada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="container nav-container">
+        <div class="logo">
+          <span class="logo-cyan">ANÚNCIOS</span>
+          <span class="logo-white">COM IA</span>
+        </div>
+        <a
+          href="https://pay.kiwify.com.br/0B4MZDa"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-sm"
+        >
+          Garantir Acesso
+        </a>
       </div>
-      <div class="small">Material digital em PDF • Acesso após a confirmação do pagamento pela plataforma de compra.</div>
-    </div>
-    <div class="book-wrap"><div class="book"><div class="book-kicker">GUIA PRÁTICO</div><h2>ANÚNCIOS<br><span style="color:#58e1e7">COM IA</span></h2><p>Do zero à criação: ideias, textos e conteúdos para divulgar produtos e serviços.</p><div class="book-foot">ESTRATÉGIA • CRIATIVIDADE • PRÁTICA</div></div></div>
-  </div></section>
-  <section><div class="wrap"><h2 class="section-title">Chega de ficar olhando para a tela sem saber o que publicar.</h2><p class="section-sub">Use a IA como apoio para sair da página em branco e estruturar sua comunicação com mais clareza.</p>
-    <div class="cards">
-      <article class="card"><div class="ico">✍️</div><h3>Textos para divulgar</h3><p>Aprenda a orientar a IA para criar chamadas, descrições e textos promocionais mais claros.</p></article>
-      <article class="card"><div class="ico">🎨</div><h3>Ideias visuais</h3><p>Organize referências e crie peças com ferramentas acessíveis de design.</p></article>
-      <article class="card"><div class="ico">📅</div><h3>Conteúdo com direção</h3><p>Monte um calendário inicial e tenha ideias para manter sua comunicação ativa.</p></article>
-    </div>
-  </div></section>
-  <section class="included" id="conteudo"><div class="wrap included-grid">
-    <div><h2 class="section-title" style="text-align:left">O que você encontra no guia</h2><p style="color:var(--muted)">Conteúdo organizado para você estudar e aplicar no seu ritmo.</p>
-      <div class="checklist">
-        <div class="check"><b>✓</b><span>Como usar ferramentas de IA no processo de criação.</span></div>
-        <div class="check"><b>✓</b><span>Como definir público, oferta e objetivo do anúncio.</span></div>
-        <div class="check"><b>✓</b><span>Prompts prontos para adaptar ao seu negócio.</span></div>
-        <div class="check"><b>✓</b><span>Modelos de anúncios e roteiros curtos de vídeo.</span></div>
-        <div class="check"><b>✓</b><span>Calendário de conteúdo de 30 dias e checklist de revisão.</span></div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-container">
+        <div class="badge">Edição Atualizada • Acesso Imediato</div>
+        <h1>
+          Transforme ideias em
+          <span class="gradient-text">anúncios que vendem</span> usando
+          Inteligência Artificial
+        </h1>
+        <p class="hero-subtitle">
+          Receba o Guia Prático em PDF + Painel Interativo no Notion com
+          <strong>50 prompts prontos</strong>, plano de 30 dias, 20 ganchos de 3
+          segundos e atalhos para as melhores IAs — mesmo sem experiência em
+          marketing.
+        </p>
+        <div class="hero-actions">
+          <a
+            href="https://pay.kiwify.com.br/0B4MZDa"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-lg"
+          >
+            Quero o meu acesso por R$ 19,90
+          </a>
+          <p class="hero-guarantee">
+            Pagamento único • Acesso vitalício • Garantia de 7 dias
+          </p>
+        </div>
       </div>
-    </div>
-    <aside class="note"><h3>Feito para colocar a mão na massa</h3><p>O material traz exemplos e estruturas que você pode adaptar a diferentes produtos e serviços. Você não precisa dominar marketing ou programação para começar a acompanhar o conteúdo.</p><p class="small">A IA é uma ferramenta de apoio. Revise as informações e adapte cada anúncio à realidade do seu negócio.</p></aside>
-  </div></section>
-  <section id="oferta"><div class="wrap"><div class="price-box">
-    <div class="price-label">Oferta de lançamento</div><h2 style="font-size:28px;margin:10px 0">Anúncios com IA — Do Zero à Criação</h2>
-    <div class="price">R$ 27,90</div><p>Pagamento único. Produto digital em PDF.</p>
-    <a class="btn btn-primary buy-link" href="https://pay.kiwify.com.br/0B4MZDa" style="width:100%;margin:12px 0">QUERO ACESSAR O E-BOOK</a>
-    <div class="small">Pagamento seguro pela Kiwify. O acesso ao PDF é liberado após a confirmação da compra.</div>
-  </div></div></section>
-  <section><div class="wrap"><h2 class="section-title">Perguntas frequentes</h2><div class="faq">
-    <details><summary>Como recebo o e-book?</summary><p>Após a compra ser aprovada, o acesso é liberado conforme as instruções enviadas pela plataforma de pagamento.</p></details>
-    <details><summary>Preciso saber usar inteligência artificial?</summary><p>Não. O guia foi pensado para iniciantes e apresenta orientações para começar.</p></details>
-    <details><summary>O e-book garante vendas?</summary><p>Não. O material ensina um processo de criação, mas resultados dependem do produto, público, oferta, execução e divulgação.</p></details>
-    <details><summary>Preciso pagar anúncios para aplicar o conteúdo?</summary><p>Não necessariamente. Você pode começar praticando e divulgando organicamente. Anúncios pagos são opcionais.</p></details>
-  </div></div></section>
-</main>
-<footer><div class="wrap">© 2026 Anúncios com IA. Conteúdo digital. Resultados variam conforme aplicação e contexto.</div></footer>
-</body>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>Tudo o que você recebe no painel</h2>
+          <p>
+            Uma central completa no Notion e em PDF pronta para copiar, colar e
+            aplicar hoje mesmo.
+          </p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="card-icon">🤖</div>
+            <h3>50 Prompts Copiar e Colar</h3>
+            <p>
+              Comandos testados para criar anúncios, legendas, roteiros de Reels
+              e ofertas no ChatGPT e Gemini em segundos.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📅</div>
+            <h3>Calendário de 30 Dias</h3>
+            <p>
+              Um plano passo a passo para você nunca mais ficar sem saber o que
+              postar ou divulgar no seu negócio.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔥</div>
+            <h3>20 Ganchos de 3 Segundos</h3>
+            <p>
+              Frases prontas para quebrar padrão, prender a atenção na primeira
+              linha da legenda ou no início do vídeo.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Barra de Acesso Rápido</h3>
+            <p>
+              Atalhos diretos em 1 clique para ChatGPT, Gemini, Canva, CapCut
+              Web e Whimsical dentro do seu painel.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🗺️</div>
+            <h3>Mapa Visual da Oferta</h3>
+            <p>
+              Dica prática com Whimsical para desenhar o caminho do cliente:
+              Anúncio → WhatsApp → Fechamento → Pós-venda.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>Duplicável no Notion + PDF</h3>
+            <p>
+              Use no celular ou no computador com um template limpo, moderno e
+              pronto para personalizar com os seus dados.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before & After Section -->
+    <section class="comparison">
+      <div class="container">
+        <div class="section-header">
+          <h2>Por que este guia funciona na prática?</h2>
+        </div>
+        <div class="comparison-grid">
+          <div class="comparison-box before">
+            <h3>Antes</h3>
+            <ul>
+              <li>Travado na frente da tela sem saber o que escrever</li>
+              <li>Perdendo horas tentando criar posts do zero</li>
+              <li>Anúncios genéricos que não geram mensagens no WhatsApp</li>
+              <li>Ferramentas espalhadas e sem método definido</li>
+            </ul>
+          </div>
+          <div class="comparison-box after">
+            <h3>Depois</h3>
+            <ul>
+              <li>Anúncios e legendas prontos em poucos minutos com IA</li>
+              <li>Banco de ganchos e 50 prompts sempre à mão</li>
+              <li>Calendário de 30 dias para manter constância</li>
+              <li>Tudo centralizado em um painel interativo no Notion</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="oferta">
+      <div class="container">
+        <div class="pricing-card">
+          <div class="pricing-badge">OFERTA DE LANÇAMENTO</div>
+          <h2>Anúncios com IA — Edição Atualizada</h2>
+          <p class="pricing-desc">
+            PDF Completo + Template Interativo no Notion
+          </p>
+          <div class="price-box">
+            <span class="old-price">De R$ 47,90</span>
+            <div class="current-price">
+              <span class="currency">R$</span>
+              <span class="amount">19,90</span>
+            </div>
+            <span class="payment-info">Pagamento único • Sem mensalidade</span>
+          </div>
+          <ul class="pricing-list">
+            <li>✔ Guia Prático em PDF</li>
+            <li>✔ Painel Interativo no Notion (duplicável)</li>
+            <li>✔ 50 Prompts prontos para copiar e colar</li>
+            <li>✔ Calendário de conteúdo de 30 dias</li>
+            <li>✔ Bônus: 20 Ganchos de 3 segundos</li>
+            <li>✔ Barra de Acesso Rápido às ferramentas</li>
+          </ul>
+          <a
+            href="https://pay.kiwify.com.br/0B4MZDa"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-lg btn-block"
+          >
+            Comprar Agora por R$ 19,90
+          </a>
+          <p class="secure-text">
+            🔒 Compra 100% segura processada pela Kiwify
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+      <div class="container">
+        <div class="section-header">
+          <h2>Perguntas Frequentes</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question">
+              Como eu recebo o acesso ao material?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Logo após a confirmação do pagamento na Kiwify, você recebe um
+                e-mail com o acesso à área de membros, onde poderá baixar o PDF
+                e clicar no link para duplicar o painel no seu Notion.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              Preciso pagar pelo Notion ou por alguma IA?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Não! Você consegue usar o template na conta gratuita do Notion e
+                aplicar todos os prompts nas versões gratuitas do ChatGPT e do
+                Gemini.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              Serve para quem nunca fez anúncios ou não entende de marketing?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Sim! O material foi criado justamente para pequenos negócios,
+                autônomos e iniciantes que querem praticidade sem termos
+                complicados.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              E se eu não gostar do conteúdo?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Você tem 7 dias de garantia incondicional pela Kiwify. Se achar
+                que não é para você, basta solicitar o reembolso dentro do
+                prazo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>© 2026 Anúncios com IA — Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
 </html>
